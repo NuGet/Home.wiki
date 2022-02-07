@@ -31,7 +31,7 @@ The general requirements are:
 1. The primary signature SHOULD be either an author signature or a repository signature.
 1. An author signature MUST be the primary signature.  (To apply an author signature on an already signed package, the existing primary signature must first be removed.)
 
-The package signing feature roadmap consists of multiple rollout stages.  Repository signatures and repository countersignatures, which are planned after the first rollout stage, will be detailed in a later specification.  They are minimally covered in this specification to make reservations for them.  Package writers SHOULD NOT generate repository signatures or repository countersignatures until their specification has been finalized.
+Repository signatures and repository countersignatures, are detailed [in their own specification](https://github.com/NuGet/Home/wiki/Repository-Signatures-and-Countersignatures-Technical-Specification).
 
 ## Out of scope
 NuGet package signing will not support:
