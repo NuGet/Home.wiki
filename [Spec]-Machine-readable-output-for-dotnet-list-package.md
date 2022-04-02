@@ -1,6 +1,6 @@
 # Machine readable JSON output for dotnet list package
 
-* Status: **In Review**
+* Status: **Going to be implemented**
 * Author: [Erick Yondon](https://github.com/erdembayar)
 * GitHub Issue [7752](https://github.com/NuGet/Home/issues/7752)
 
