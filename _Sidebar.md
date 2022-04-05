@@ -50,7 +50,3 @@
 * [[Repository Signatures]]
 * [[Show outdated packages]]
 * [Symbols Package Upload and Delete Workflow](https://github.com/NuGet/Home/wiki/Symbols-Package-Upload-and-Delete-Workflow)
-
-#### Templates
-
-* [Spec Template](https://github.com/NuGet/Home/blob/dev/designs/SPEC_TEMPLATE.md)
