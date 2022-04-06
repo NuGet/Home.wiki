@@ -8,3 +8,5 @@
 ### What's Being Worked On?
 
 Check out the proposals in the `accepted` & `proposed` folders on the [repository](https://github.com/NuGet/Home), and [active PRs](https://github.com/NuGet/Home/pulls) for proposals being discussed today.
+
+* [Living Roadmap](https://github.com/NuGet/Home/issues/11571)
