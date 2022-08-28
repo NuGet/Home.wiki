@@ -1,5 +1,4 @@
-![image](https://user-images.githubusercontent.com/14800916/71850448-29e8d900-3089-11ea-95d3-3c275711e933.png)
-Note: This feature is in development and is not yet complete. Limited functionality is available as a preview.
+# THIS PAGE IS OUTDATED AND CONSIDERED ARCHIVED. SEE https://docs.microsoft.com/nuget/consume-packages/central-package-management and https://github.com/NuGet/Home/labels/Area%3ARestoreCPM ([Epic]) for current CPM work.
 
 | | |
 |:-- |:--
