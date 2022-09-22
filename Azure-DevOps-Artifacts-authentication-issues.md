@@ -59,7 +59,6 @@ If your project uses multiple NuGet package sources, but you don't have a single
 
 If the above has not helped, additional things to try include:
 
-* Run `dotnet nuget locals plugins-cache --clear` from the command line, or click the "Clear all NuGet Storage" button ("Clear all NuGet cache(s)" in older versions of Visual Studio), in the Tools-Options, NuGet Package Manager-General window.
 * Sign out of **all** accounts
 * Close VS
 * Restart VS
