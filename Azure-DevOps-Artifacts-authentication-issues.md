@@ -27,6 +27,8 @@ For the `dotnet` CLI (for example `dotnet restore`, or `dotnet build`), you have
 
 If you use `msbuild.exe` on Windows and have Visual Studio installed, the .NET Framework version of the credential provider should already be installed, and you should be prompted for account selection or login when NuGet needs credentials.
 
+In any CLI scenario, [the artifacts-credprovider's readme has a troubleshooting section](https://github.com/microsoft/artifacts-credprovider#troubleshooting) which might help resolve issues.
+
 In CI pipelines, you may have other options.
 For example, on Azure Pipelines, the command line credential provider is already pre-installed on [Microsoft Hosted Agents](https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/hosted?view=azure-devops&tabs=yaml), and by using [the NuGetAuthenticate task](https://learn.microsoft.com/azure/devops/pipelines/tasks/package/nuget-authenticate?view=azure-devops), NuGet will be able to authenticate as the pipeline's build agent.
 
