@@ -16,6 +16,8 @@ If you see JSON with a property named `Resources`, which is an array and contain
 
 ### Command line credential provider not installed
 
+If your issue is in Visual Studio, skip this, as it's only relevant for command line tools.
+
 For the `dotnet` CLI (for example `dotnet restore`, or `dotnet build`), you have two choices:
 
 1. Install the Azure Artifacts NuGet Credential Provider
