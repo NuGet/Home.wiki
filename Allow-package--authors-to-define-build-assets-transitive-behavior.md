@@ -3,13 +3,17 @@
 * Status: **Reviewing**
 * Author(s): [Ashish Jain](https://github.com/jainaashish)
 
+> [!NOTE]
+> This design spec was created before the feature was implemented, and may no longer be up to date, especially after other related features are implemented.
+> Check our [official docs](https://learn.microsoft.com/nuget) for the most up to date documentation.
+
 ## Issue
 
 [6091](https://github.com/NuGet/Home/issues/6091) - Change the default behavior of build dependency asset to transitive
 
 ## Problem
 
-As of today, by default build assets (.targets and .props) from NuGet packages don't flow transitively into consuming project which sometimes breaks an application if it needs those build assets from down level package dependencies. For example Project A depends on Package B which in turn depends on Package C. Package C is available in Project A through Package B but it's build assets are not so Project A may still compile successfully but will fail at runtime. And it will hard for Project A to understand the root cause. 
+As of today, by default build assets (.targets and .props) from NuGet packages don't flow transitively into consuming project which sometimes breaks an application if it needs those build assets from down level package dependencies. For example Project A depends on Package B which in turn depends on Package C. Package C is available in Project A through Package B but it's build assets are not so Project A may still compile successfully but will fail at runtime. And it will be hard for Project A to understand the root cause. 
 
 So neither package author can say which build assets will flow transitively nor package consumer can change that without adding a direct reference to the corresponding package.
 
