@@ -16,3 +16,4 @@ Check out the proposals in the `accepted` & `proposed` folders on the [repositor
 ### Common Problems
 
 * [[Azure DevOps Artifacts authentication issues]]
+* [[Signing certificate is not trusted by the trust provider]]
