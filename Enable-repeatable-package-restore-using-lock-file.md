@@ -1,3 +1,5 @@
+*Note* This is a spec and only has historical value. If implemented, documentation is available at https://learn.microsoft.com/nuget/ and it may differ from the this particular design. 
+
 * Status: **Implemented**
 * Author(s): [Anand Gaurav](https://github.com/anangaur) ([@adgrv](https://twitter.com/adgrv))
 ## Issue(s)
