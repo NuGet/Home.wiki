@@ -153,6 +153,86 @@ The .NET SDK can build projects which target frameworks that are equal to, or lo
 For example, the .NET 8 SDK can build target frameworks `net8.0`, `net7.0`, `net6.0`, and so on, in addition to `netstandard` and .NET Framework target frameworks.
 While supported versions of the .NET SDK will get updated CTLs, if you are still targeting an unsupported target framework, for example `net5.0`, you will need to use a newer version of a supported .NET SDK to get the latest CTLs.
 
+<details>
+
+<summary>Here is a PowerShell script to list all of the trusted certificates in the bundled CTL</summary>
+
+```pwsh
+#Requires -Version 7.2.0
+# PowerShell 7.2.0 contains .NET SDK 6
+# See https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle#release-history
+
+Param
+(
+    [Parameter(Mandatory = $True)]
+    [string] $sdkDirectoryPath
+)
+
+Function Get-CertificatesFromPemFile()
+{
+    [OutputType([System.Security.Cryptography.X509Certificates.X509Certificate2Collection])]
+    Param
+    (
+        [string] $pemFilePath
+    )
+
+    $certificates = [System.Security.Cryptography.X509Certificates.X509Certificate2Collection]::new()
+
+    $certificates.ImportFromPemFile($pemFilePath)
+
+    Return $certificates
+}
+
+Function Print-Certificates([System.Security.Cryptography.X509Certificates.X509Certificate2Collection] $certificates)
+{
+    $i = 1
+
+    ForEach ($certificate In $certificates)
+    {
+        [string] $fingerprint = $certificate.GetCertHashString([System.Security.Cryptography.HashAlgorithmName]::SHA256)
+
+        $label = "{0,3}" -f $i
+
+        Write-Host "$label) $($certificate.Subject)"
+        Write-Host "     $fingerprint"
+
+        ++$i
+    }
+}
+
+Function Print-CertificateBundle([string] $bundleType, [System.IO.FileInfo] $pemFile)
+{
+    If (!$pemFile.Exists)
+    {
+        Write-Host "$($pemFile.FullName) does not exist."
+
+        Return
+    }
+
+    $certificates = Get-CertificatesFromPemFile $pemFile.FullName
+
+    Write-Host "The $bundleType certificate bundle at $($pemFile.FullName) contains $($certificates.Count) certificates:"
+
+    Print-Certificates $certificates
+
+    Write-Host ''
+}
+
+Function Print-CertificateBundles([System.IO.DirectoryInfo] $sdkDirectory)
+{
+    $trustedRootsDirectory = [System.IO.DirectoryInfo]::new([System.IO.Path]::Combine($sdkDirectory, 'trustedroots'))
+    $codesignFile = [System.IO.FileInfo]::new([System.IO.Path]::Combine($trustedRootsDirectory.FullName, 'codesignctl.pem'))
+    $timestampFile = [System.IO.FileInfo]::new([System.IO.Path]::Combine($trustedRootsDirectory.FullName, 'timestampctl.pem'))
+
+    Print-CertificateBundle 'code signing' $codesignFile
+    Print-CertificateBundle 'timestamping' $timestampFile
+}
+
+Print-CertificateBundles $sdkDirectoryPath
+```
+
+</details>
+
 ## Missing trusted CA certificate on Windows
 
 If you are running Windows 10, [check these docs](https://learn.microsoft.com/en-us/troubleshoot/windows-client/certificates-and-public-key-infrastructure-pki/certs-missing-after-device-update) to see if you are affected by this known issue.
