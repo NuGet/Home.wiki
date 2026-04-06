@@ -44,3 +44,7 @@ The work for this feature and the discussion around the spec is tracked here: [#
     - [[Spec] NuGet Package Signing Client Policy](https://github.com/NuGet/Home/wiki/%5BSpec%5D-NuGet-Package-Signing-Client-Policy)
     - [[Spec] NuGet Config schema changes to enable trusted signers](https://github.com/NuGet/Home/wiki/%5BSpec%5D-NuGet-Config-schema-changes-to-enable-trusted-signers)
     - Discuss [#6524](https://github.com/NuGet/Home/issues/6524)
+
+#### Related specs
+- **Package Signing Revocation Checks**
+  - https://github.com/NuGet/Home/wiki/%5BSpec%5D-NuGet-Package-Signing-Revocation-Check
