@@ -73,7 +73,7 @@ __Behavior Clarification:__
 
 ___
 
-#### Include Tansitive
+#### Include Transitive
 
 Example:
 
